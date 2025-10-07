@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OneTripX - Uma viagem, mil possibilidades</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif;}
+body{background:#fff;color:#333;scroll-behavior:smooth;}
+a{text-decoration:none;color:inherit;}
+header{background:#00BFA6;color:#fff;text-align:center;padding:40px 20px;position:relative;}
+header h1{font-size:2.5em;margin-bottom:10px;}
+header p{font-size:1.2em;}
+header .logo-container{display:flex;align-items:center;justify-content:center;gap:15px;flex-wrap:wrap;}
+header img{width:70px;height:70px;}
+nav{display:flex;flex-wrap:wrap;justify-content:center;background:#FFA73B;padding:10px 0;}
+nav a{color:#fff;margin:5px 15px;font-weight:bold;transition:0.3s;}
+nav a:hover{opacity:0.7;}
+.banner{
+  width:100%;
+  height:350px;
+  background:url('pedra-furada.jpg') center/cover no-repeat;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#fff;
+  text-shadow:2px 2px 8px rgba(0,0,0,0.7);
+  font-size:2em;
+  font-weight:bold;
+}
+section{padding:50px 20px;}
+section h2{text-align:center;color:#00BFA6;margin-bottom:30px;font-size:2em;}
+.card-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px;}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 15px rgba(0,0,0,0.1);transition:transform 0.3s;}
+.card img{width:100%;height:200px;object-fit:cover;}
+.card-content{padding:20px;}
+.card-content h3{margin-bottom:10px;}
+.card-content p{margin-bottom:8px;line-height:1.4;}
+.card-content .stars{color:#f1c40f;font-size:1.2em;margin-bottom:8px;}
+.card-content .category{font-weight:bold;color:#8BC34A;}
+.card-content button{background:#00BFA6;color:#fff;border:none;padding:10px 15px;border-radius:5px;cursor:pointer;transition:0.3s;}
+.card-content button:hover{background:#008f7f;}
+footer{text-align:center;padding:30px;background:#00BFA6;color:#fff;margin-top:40px;}
+.view-more{color:#FFA73B;cursor:pointer;font-weight:bold;text-align:center;display:block;margin-top:15px;}
+/* Botão fixo de voltar ao topo */
+#voltar-topo {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background-color: #00BFA6;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 55px;
+  height: 55px;
+  font-size: 22px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  cursor: pointer;
+  transition: 0.3s;
+  display: none;
+  z-index: 1000;
+}
+#voltar-topo:hover {
+  background-color: #008f7f;
+}
+@media(max-width:600px){
+  nav{flex-direction:column;}
+  nav a{margin:8px 0;}
+  .banner{font-size:1.5em;}
+  header img{width:55px;height:55px;}
+  #voltar-topo{width:45px;height:45px;font-size:18px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-container">
+    <img src="logo.png" alt="Logo OneTripX">
+    <div>
+      <h1>OneTripX</h1>
+      <p>“Uma viagem, mil possibilidades.”</p>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <a href="#historia">História</a>
+  <a href="#cultura">Cultura</a>
+  <a href="#hoteis">Hotéis & Pousadas</a>
+  <a href="#restaurantes">Restaurantes</a>
+  <a href="#locomocao">Locomoção</a>
+  <a href="#guias">Guias</a>
+  <a href="#acessibilidade">Acessibilidade</a>
+  <a href="#descarte">Descarte de Lixo</a>
+  <a href="#avaliacao">Avaliações em geral</a>
+</nav>
+
+<div class="banner">Descubra Jijoca de Jericoacoara com OneTripX</div>
+
+<section id="historia">
+  <h2>🏝 História de Jericoacoara</h2>
+  <p style="max-width:900px;margin:0 auto;text-align:center;font-size:1.1em;line-height:1.6;">
+    Jijoca de Jericoacoara era uma vila de pescadores isolada, conhecida por suas lagoas cristalinas e pôr do sol único. 
+    Com o tempo, tornou-se um dos destinos turísticos mais famosos do Ceará, preservando suas tradições e sua conexão com a natureza. 
+    Hoje, Jeri é símbolo de turismo sustentável e da beleza nordestina.
+  </p>
+</section>
+
+<section id="cultura">
+  <h2>🎭 Cultura</h2>
+  <div class="card-container" id="cultura-cards"></div>
+  <span class="view-more" onclick="abrirPagina('cultura')">Clique para ver todos</span>
+</section>
+
+<section id="hoteis">
+  <h2>🏨 Hotéis & Pousadas</h2>
+  <div class="card-container" id="hoteis-cards"></div>
+  <span class="view-more" onclick="abrirPagina('hoteis')">Clique para ver todos</span>
+</section>
+
+<section id="restaurantes">
+  <h2>🍽 Restaurantes</h2>
+  <div class="card-container" id="restaurantes-cards"></div>
+  <span class="view-more" onclick="abrirPagina('restaurantes')">Clique para ver todos</span>
+</section>
+
+<section id="locomocao">
+  <h2>🚗 Locomoção</h2>
+  <div class="card-container" id="locomocao-cards"></div>
+  <span class="view-more" onclick="abrirPagina('locomocao')">Clique para ver todos</span>
+</section>
+
+<section id="guias">
+  <h2>🧭 Guias e Profissionais</h2>
+  <div class="card-container" id="guias-cards"></div>
+  <span class="view-more" onclick="abrirPagina('guias')">Clique para ver todos</span>
+</section>
+
+<section id="acessibilidade">
+  <h2>♿ Acessibilidade Personalizada</h2>
+  <div class="card-container" id="acessibilidade-cards"></div>
+  <span class="view-more" onclick="abrirPagina('acessibilidade')">Clique para ver todos</span>
+</section>
+
+<section id="descarte">
+  <h2>♻️ Descarte de Lixo</h2>
+  <div class="card-container" id="descarte-cards"></div>
+  <span class="view-more" onclick="abrirPagina('descarte')">Clique para ver todos</span>
+</section>
+
+<section id="avaliacao">
+  <h2>⭐ Avaliações</h2>
+  <div class="card-container" id="avaliacao-cards"></div>
+  <span class="view-more" onclick="abrirPagina('avaliacao')">Clique para ver todos</span>
+</section>
+
+<footer>
+  <p>OneTripX - Turismo consciente e sustentável em Jericoacoara</p>
+</footer>
+
+<!-- BOTÃO FIXO DE VOLTAR AO TOPO -->
+<button id="voltar-topo" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆</button>
+
+<script>
+// Função para estrelas
+function gerarEstrelas(nota){
+  let full=Math.floor(nota),half=nota%1>=0.5?1:0,empty=5-full-half,res='';
+  for(let i=0;i<full;i++)res+='⭐';
+  if(half)res+='⭐';
+  for(let i=0;i<empty;i++)res+='☆';
+  return res;
+}
+
+const cultura=[
+  {name:"Kartsurf",img:"k.jpg",descricao:"Ponto turístico e cultural, onde visitantes podem ter, Emoção e aventura sobre as águas, movido pelo vento."},
+  {name:"Capoeira",img:"c.jpg",descricao:"Ritmo, dança e luta que representam a cultura de Jijoca de Jericoacoara."}
+];
+
+const hoteis=[
+  {name:"Pousada Capitão Thomaz",valor:"R$200/noite",avaliacao:4.0,destaques:"Equipe atenciosa e localização excelente",pontos:"Alguns problemas pontuais de infraestrutura",ideal:"Proximidade com a praia",img:"t.jpg"},
+  {name:"Apenunga Eco Hotel",valor:"R$350/noite",avaliacao:4.5,destaques:"Design moderno, piscina com vista para o mar",pontos:"Hotel em amadurecimento, mas atendimento bom",ideal:"Conforto moderno com sustentabilidade",img:"eco.jpg"}
+];
+
+const restaurantes=[
+  {name:"Restaurante Naquela Jeri",valor:"R$70/pessoa",avaliacao:4.5,destaques:"Culinária local autêntica, ambiente acolhedor",pontos:"Sugestão de maior variedade no menu",ideal:"Experiência gastronômica local",img:"naquela.jpg"},
+  {name:"Restaurante O Farol",valor:"R$120/pessoa",avaliacao:4.5,destaques:"Vista panorâmica, pratos sofisticados",pontos:"Preço elevado",ideal:"Gastronomia refinada",img:"farol.jpg"}
+];
+
+const locomocao=[
+  {name:"Motorista João",valor:"R$50/viagem",contato:"(88)99999-0000",img:"joao.webp"},
+  {name:"Motorista Maria",valor:"R$60/viagem",contato:"(88)98888-1111",img:"ana.jpg"}
+];
+
+const guias=[
+  {name:"Guia Jeri",valor:"R$120/pessoa",avaliacao:4.8,destaques:"Fala várias línguas, roteiros personalizados",pontos:"Mais variedade de passeios",ideal:"Turista que quer explorar Jeri",img:"guia h.jpg"},
+  {name:"Guia Local Ana",valor:"R$150/pessoa",avaliacao:4.9,destaques:"Apaixonada pela região, atendimento personalizado",pontos:"Maior divulgação",ideal:"Turista que quer experiência autêntica",img:"guia.jpg"}
+];
+
+const acessibilidade=[
+  {name:"Restaurante Típico",tipo:"tipica",ambiente:"tranquilo",img:"tipico.jpg",descricao:"Comida típica e ambiente calmo."},
+  {name:"Pousada Tranquila",tipo:"tranquilo",ambiente:"tranquilo",img:"tranquila.jpg",descricao:"Ambiente calmo para relaxar."}
+];
+
+const descarte=[
+  {name:"Pontos de Coleta",img:"lixo.jpg",descricao:"Descartar lixo separadamente e corretamente."}
+];
+
+const avaliacao=hoteis.concat(restaurantes,guias);
+
+function gerarCards(lista,id){
+  const container=document.getElementById(id);
+  container.innerHTML="";
+  lista.forEach(item=>{
+    const card=document.createElement('div');
+    card.className='card';
+    card.innerHTML=`
+      ${item.img?`<img src="${item.img}">`:''}
+      <div class="card-content">
+        <h3>${item.name}</h3>
+        ${item.descricao?`<p>${item.descricao}</p>`:''}
+        ${item.contato?`<p><span class="category">Contato:</span> ${item.contato}</p>`:''}
+        ${item.tipo?`<p><span class="category">Tipo:</span> ${item.tipo}</p>`:''}
+        ${item.ambiente?`<p><span class="category">Ambiente:</span> ${item.ambiente}</p>`:''}
+        ${item.valor?`<p><span class="category">Valor:</span> ${item.valor}</p>`:''}
+        ${item.avaliacao?`<div class="stars">${gerarEstrelas(item.avaliacao)}</div>`:''}
+        ${item.destaques?`<p><span class="category">Destaques:</span> ${item.destaques}</p>`:''}
+        ${item.pontos?`<p><span class="category">Pontos a melhorar:</span> ${item.pontos}</p>`:''}
+        ${item.ideal?`<p><span class="category">Ideal para:</span> ${item.ideal}</p>`:''}
+        ${item.contato?`<button onclick="window.location.href='tel:${item.contato.replace(/\D/g,'')}'">Ligar</button>`:''}
+      </div>`;
+    container.appendChild(card);
+  });
+}
+
+gerarCards(cultura,'cultura-cards');
+gerarCards(hoteis,'hoteis-cards');
+gerarCards(restaurantes,'restaurantes-cards');
+gerarCards(locomocao,'locomocao-cards');
+gerarCards(guias,'guias-cards');
+gerarCards(acessibilidade,'acessibilidade-cards');
+gerarCards(descarte,'descarte-cards');
+gerarCards(avaliacao,'avaliacao-cards');
+
+function abrirPagina(secao){
+  alert('Redirecionando para página completa da seção: '+secao);
+}
+
+// Mostrar o botão apenas quando o usuário rolar a página
+window.addEventListener("scroll",()=>{
+  const botao=document.getElementById("voltar-topo");
+  if(window.scrollY>300){
+    botao.style.display="block";
+  }else{
+    botao.style.display="none";
+  }
+});
+</script>
+</body>
+</html>
